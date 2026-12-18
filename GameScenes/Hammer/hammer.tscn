@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cbbt0gfcakhbl"]
+
+[ext_resource type="ArrayMesh" uid="uid://ynpcr2v042sb" path="res://assets/Hammer.obj" id="1_6hmud"]
+[ext_resource type="Material" uid="uid://x8urw857wlhv" path="res://assets/hammer_mat.tres" id="1_d3yfe"]
+[ext_resource type="Script" uid="uid://dso3b4yr3g1do" path="res://Scripts/Item.gd" id="1_q7sa5"]
+[ext_resource type="PackedScene" uid="uid://c7by3ep0jokc1" path="res://GameScenes/PlayerInteraction/Interactable/interactable.tscn" id="2_6hmud"]
+[ext_resource type="Script" uid="uid://dplj8ygxjjk63" path="res://GameScenes/PlayerInteraction/Interactable/PlayerInteractable.gd" id="2_u851m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3s8jo"]
+size = Vector3(1.1568298, 1.2143555, 1.246933)
+
+[node name="Hammer" type="StaticBody3D" unique_id=1589835642]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+script = ExtResource("1_q7sa5")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1774876593]
+transform = Transform3D(1.8541156, 0, 0, 0, 0.29687726, 0, 0, 0, 1, 0.7924965, 0.27228937, 0)
+shape = SubResource("BoxShape3D_3s8jo")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=803432039]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+material_override = ExtResource("1_d3yfe")
+mesh = ExtResource("1_6hmud")
+
+[node name="Interactable" parent="." unique_id=1186042182 instance=ExtResource("2_6hmud")]
+transform = Transform3D(1.8541156, 0, 0, 0, 0.29687726, 0, 0, 0, 1, 0.7924965, 0.27228937, 0)
+script = ExtResource("2_u851m")
+
+[editable path="Interactable"]

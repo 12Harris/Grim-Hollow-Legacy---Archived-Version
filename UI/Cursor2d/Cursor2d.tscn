@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dch5jxbpm66qx"]
+
+[ext_resource type="Texture2D" uid="uid://bgcxjqhfgppij" path="res://assets/Victorian Cursor Pack/MouseIcon1-Pointer.png" id="1_6fmn0"]
+[ext_resource type="Script" uid="uid://elraya6ki3ka" path="res://UI/Cursor2d/Cursor2d.gd" id="2_43wy5"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1239525826]
+
+[node name="Cursor2D" type="TextureRect" parent="." unique_id=144587063]
+offset_right = 100.0
+offset_bottom = 100.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_6fmn0")
+script = ExtResource("2_43wy5")

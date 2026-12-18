@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cujbymx7lb0tg"]
+
+[ext_resource type="Script" uid="uid://c5s30esbs0lvu" path="res://UI/ui.gd" id="1_emcee"]
+[ext_resource type="PackedScene" uid="uid://ciku7m3e10fle" path="res://UI/inventory_ui.tscn" id="1_i0vk2"]
+[ext_resource type="PackedScene" uid="uid://bry7p7ht1qbo6" path="res://UI/debug_ui.tscn" id="3_q0uhn"]
+
+[node name="UI" type="CanvasLayer" unique_id=5438076]
+script = ExtResource("1_emcee")
+
+[node name="Inventory_UI" parent="." unique_id=550949353 instance=ExtResource("1_i0vk2")]
+visible = false
+
+[node name="HUD" type="Control" parent="." unique_id=1080865628]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="QuestLog" type="Control" parent="." unique_id=139850420]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Debug_UI" parent="." unique_id=266157600 instance=ExtResource("3_q0uhn")]
+
+[node name="SaveButton" type="Button" parent="." unique_id=2071734131]
+offset_left = 1032.0
+offset_right = 1148.0
+offset_bottom = 31.0
+text = "Save Progress"
+
+[editable path="Inventory_UI"]
+[editable path="Debug_UI"]

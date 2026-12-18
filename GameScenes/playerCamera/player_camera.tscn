@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b248i5rts8emp"]
+
+[ext_resource type="Script" uid="uid://ccwotkn2mcv1q" path="res://GameScenes/playerCamera/PlayerCamera.gd" id="1_jt0jf"]
+
+[node name="PlayerCamera" type="Camera3D" unique_id=1504887174]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+script = ExtResource("1_jt0jf")

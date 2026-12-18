@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ce2hibvjf4byd"]
+
+[ext_resource type="Script" uid="uid://64mbbevct7yl" path="res://autoload/SpawnManager.gd" id="1_ce2bw"]
+
+[node name="SpawnManager" type="Node" unique_id=915763525]
+script = ExtResource("1_ce2bw")

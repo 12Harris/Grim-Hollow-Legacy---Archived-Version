@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://dl4u3cb52yjti"]
+
+[ext_resource type="PackedScene" uid="uid://dch5jxbpm66qx" path="res://UI/Cursor2d/Cursor2d.tscn" id="2_fn1gn"]
+[ext_resource type="Script" uid="uid://dklqf6kx8isu6" path="res://autoload/QuestManager/Objectives/MoveObjective.gd" id="2_gdq8l"]
+[ext_resource type="Script" uid="uid://bjio0gquhn1ir" path="res://autoload/QuestManager/Objectives/BaseObjective.gd" id="3_gdq8l"]
+[ext_resource type="Script" uid="uid://chtj0ucno1ajc" path="res://Scripts/cube.gd" id="4_p52ms"]
+[ext_resource type="PackedScene" uid="uid://cujbymx7lb0tg" path="res://UI/UI.tscn" id="7_7m0b3"]
+[ext_resource type="Script" uid="uid://ux403cbvhcoq" path="res://GameScenes/NPC/NPC.gd" id="8_npc01"]
+[ext_resource type="Script" uid="uid://cwh5o6o252nch" path="res://UI/debug_ui.gd" id="8_q1rby"]
+[ext_resource type="Script" uid="uid://dblil7c37onlu" path="res://GameScenes/QuestArea/QuestArea.gd" id="9_qarea"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1o7ty"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1o7ty"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5nq2"]
+size = Vector3(40, 1, 40.01419)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qarea"]
+height = 3.0
+radius = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_edujn"]
+size = Vector3(4.0492554, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7m0b3"]
+size = Vector3(5.5009155, 1.4240112, 9.137695)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yevx"]
+albedo_color = Color(0.3665946, 0.3665946, 0.36659458, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7m0b3"]
+size = Vector3(5.5009155, 1.4240112, 9.137695)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i5nq2"]
+size = Vector3(1.4315186, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afiyv"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1o7ty"]
+
+[node name="Root" type="Node3D" unique_id=1617849034]
+
+[node name="PlayerSpawnPosition" type="Node3D" parent="." unique_id=354279347]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, -3.492159, 0, 18.412233)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1871329707]
+transform = Transform3D(-0.3697468, 0.72714674, 0.57839864, 0, -0.6225146, 0.7826082, 0.9291326, 0.28936687, 0.23017278, 18.840744, 10.051349, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=379149139]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -0.15519428, 0, 0)
+mesh = SubResource("PlaneMesh_1o7ty")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1123162165]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=261183188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_1o7ty")
+
+[node name="WorldExplorationExtents" type="Area3D" parent="." unique_id=387308568]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldExplorationExtents" unique_id=500136632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.113708496, 0, -0.008926392)
+shape = SubResource("BoxShape3D_i5nq2")
+
+[node name="Quests" type="Node" parent="." unique_id=1244695884]
+
+[node name="NPCRequest-Rootquest" type="Node" parent="Quests" unique_id=141775609]
+script = ExtResource("3_gdq8l")
+objectiveId = "NPCRequest/quest_NPCRequest.tres"
+internalWeight = 0.1
+
+[node name="MoveToA" type="Node3D" parent="Quests" unique_id=520174192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.402912, 0.41545868, 16.066507)
+script = ExtResource("2_gdq8l")
+target_area = &"move_to_a"
+objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollideA/obj_MoveToA.tres"
+externalWeight = 0.8
+
+[node name="QuestArea" type="Area3D" parent="Quests/MoveToA" unique_id=1630817421]
+script = ExtResource("9_qarea")
+area_id = &"move_to_a"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quests/MoveToA/QuestArea" unique_id=1630817422]
+shape = SubResource("CylinderShape3D_qarea")
+
+[node name="MoveToB" type="Node3D" parent="Quests" unique_id=1821749501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.931963, 0.41545868, 2.475813)
+script = ExtResource("2_gdq8l")
+target_area = &"move_to_b"
+objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollideB/obj_MoveToB.tres"
+externalWeight = 0.8
+
+[node name="QuestArea" type="Area3D" parent="Quests/MoveToB" unique_id=1630817431]
+script = ExtResource("9_qarea")
+area_id = &"move_to_b"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quests/MoveToB/QuestArea" unique_id=1630817432]
+shape = SubResource("CylinderShape3D_qarea")
+
+[node name="CollectA" type="Node" parent="Quests" unique_id=682742350]
+script = ExtResource("3_gdq8l")
+objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollideA"
+internalWeight = 0.2
+metadata/_custom_type_script = "uid://dng3k3em3hdy"
+
+[node name="CollectB" type="Node" parent="Quests" unique_id=621186229]
+script = ExtResource("3_gdq8l")
+objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollideB"
+internalWeight = 0.2
+metadata/_custom_type_script = "uid://dng3k3em3hdy"
+
+[node name="ReturnToNPC" type="Node3D" parent="Quests" unique_id=1294950187]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.109106, 0.84837675, 14.733309)
+script = ExtResource("2_gdq8l")
+target_area = &"return_to_npc"
+objectiveId = "NPCRequest/subqus_MoveToNPC"
+externalWeight = 0.9
+
+[node name="QuestArea" type="Area3D" parent="Quests/ReturnToNPC" unique_id=1630817441]
+script = ExtResource("9_qarea")
+area_id = &"return_to_npc"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quests/ReturnToNPC/QuestArea" unique_id=1630817442]
+shape = SubResource("CylinderShape3D_qarea")
+
+[node name="Exit_Forge" type="Node3D" parent="." unique_id=162004089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86719036, -18.287003)
+
+[node name="Label3D" type="Label3D" parent="Exit_Forge" unique_id=2097061750]
+modulate = Color(0.87038714, 1.4439225e-06, 1.2513996e-06, 1)
+text = "Exit to Forge"
+font_size = 128
+
+[node name="Area3D" type="Area3D" parent="Exit_Forge" unique_id=1811556757]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exit_Forge/Area3D" unique_id=214373921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06478882, 0, 0)
+shape = SubResource("BoxShape3D_edujn")
+
+[node name="Platform" type="StaticBody3D" parent="." unique_id=822104513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0703554, 0.6274643, 11.99766)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=1205252737]
+shape = SubResource("BoxShape3D_7m0b3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Platform" unique_id=1743155158]
+material_override = SubResource("StandardMaterial3D_1yevx")
+mesh = SubResource("BoxMesh_7m0b3")
+
+[node name="TestCubes" type="Node3D" parent="." unique_id=1421614786]
+
+[node name="Cube_A" type="MeshInstance3D" parent="TestCubes" unique_id=539710854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.402912, 0.41545868, 16.066507)
+mesh = SubResource("BoxMesh_i5nq2")
+script = ExtResource("4_p52ms")
+quest_id = "MoveToNPC"
+objective_id = "MoveToA"
+
+[node name="Label3D" type="Label3D" parent="TestCubes/Cube_A" unique_id=797355538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9218004, 0)
+modulate = Color(0, 1, 0, 1)
+text = "A
+"
+font_size = 128
+
+[node name="Cube_B" type="MeshInstance3D" parent="TestCubes" unique_id=1938490086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.931963, 0.41545868, 2.475813)
+mesh = SubResource("BoxMesh_i5nq2")
+script = ExtResource("4_p52ms")
+quest_id = "MoveToNPC"
+objective_id = "MoveToB"
+
+[node name="Label3D" type="Label3D" parent="TestCubes/Cube_B" unique_id=778799293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012708664, 0.9218004, -0.050005913)
+modulate = Color(0, 1, 0, 1)
+text = "B
+
+"
+font_size = 128
+
+[node name="CanvasLayer" parent="." unique_id=1239525826 instance=ExtResource("2_fn1gn")]
+
+[node name="NPC" type="CharacterBody3D" parent="." unique_id=2112220693]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.516668, 0.84837675, 14.733309)
+script = ExtResource("8_npc01")
+quest_id = "NPCRequest"
+objective_id = "MoveToNPC"
+
+[node name="Body" type="Node3D" parent="NPC" unique_id=1445622532]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="NPC/Body" unique_id=1517466664]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.3865136, -0.44640684)
+mesh = SubResource("BoxMesh_afiyv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NPC/Body" unique_id=1485526214]
+visible = false
+mesh = SubResource("CapsuleMesh_1o7ty")
+
+[node name="Label3D" type="Label3D" parent="NPC" unique_id=1933925554]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.4144878, 0)
+modulate = Color(1, 0, 0.13333334, 1)
+text = "NPC"
+font_size = 128
+
+[node name="UI" parent="." unique_id=5438076 instance=ExtResource("7_7m0b3")]
+
+[node name="Debug_UI" parent="UI" index="3" unique_id=266157600]
+script = ExtResource("8_q1rby")
+
+[editable path="UI"]
+[editable path="UI/Inventory_UI"]
+[editable path="UI/Debug_UI"]

@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://wlqfub3tge01"]
+
+[ext_resource type="Script" uid="uid://c4wsveh46u4gs" path="res://GameScenes/Player/Player_Controller.gd" id="1_3qydi"]
+[ext_resource type="Script" uid="uid://csm54abfsq2by" path="res://Scripts/fsm/fsm_controller.gd" id="2_b81j7"]
+[ext_resource type="Script" uid="uid://dpfm44lv05736" path="res://GameScenes/Player/fsm/player_idle_state.gd" id="3_xvd1d"]
+[ext_resource type="Script" uid="uid://bhy4iytxsxaox" path="res://GameScenes/Player/fsm/player_move_state.gd" id="4_4wqms"]
+[ext_resource type="Script" uid="uid://ctnpnitvl2smq" path="res://GameScenes/Player/fsm/player_turn_state.gd" id="5_turn"]
+[ext_resource type="Script" uid="uid://hlollyg46rom" path="res://GameScenes/Player/fsm/player_jump_state.gd" id="6_jump"]
+[ext_resource type="Script" uid="uid://17wykkc23wwh" path="res://GameScenes/Player/fsm/player_fall_state.gd" id="7_fall"]
+[ext_resource type="Script" uid="uid://c5n6gqkmkem8q" path="res://GameScenes/Player/fsm/player_attack_state.gd" id="8_attack"]
+[ext_resource type="Script" uid="uid://b5i2atrb6amxn" path="res://GameScenes/Player/PlayerAnimator.gd" id="9_mt1mx"]
+[ext_resource type="PackedScene" uid="uid://cmnlkerumx5bp" path="res://GameScenes/Player/x_bot.tscn" id="9_o2c5d"]
+[ext_resource type="AnimationLibrary" uid="uid://c627acnmuecbv" path="res://assets/Player/anims/Jumping.fbx" id="11_hvrmv"]
+[ext_resource type="AnimationLibrary" uid="uid://dkxuqlbyqggah" path="res://assets/Player/anims/Walking.fbx" id="11_kf54i"]
+[ext_resource type="AnimationLibrary" uid="uid://dquvs6vqi25ww" path="res://assets/Player/anims/Jumping Up_Run.fbx" id="12_s6p02"]
+[ext_resource type="AnimationLibrary" uid="uid://cfv6i74tqehoe" path="res://assets/Player/anims/Jumping_Up_Run.fbx" id="13_jwk1p"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1o7ty"]
+radius = 0.30810547
+height = 1.7666016
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4drre"]
+animation = &"Jumping/Fall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wyhgr"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_gval2"]
+states/Jumping_Fall/node = SubResource("AnimationNodeAnimation_4drre")
+states/Jumping_Fall/position = Vector2(380, 108)
+transitions = ["Start", "Jumping_Fall", SubResource("AnimationNodeStateMachineTransition_wyhgr")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gval2"]
+animation = &"Jumping/Start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wyhgr"]
+animation = &"Jumping_Up_Run/Start"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pp3ub"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fccay"]
+xfade_time = 0.1
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ygpx5"]
+states/Jumping_Start/node = SubResource("AnimationNodeAnimation_gval2")
+states/Jumping_Start/position = Vector2(414, 44)
+states/Jumping_Up_Run_Start/node = SubResource("AnimationNodeAnimation_wyhgr")
+states/Jumping_Up_Run_Start/position = Vector2(414, 126)
+states/Start/position = Vector2(206, 100)
+transitions = ["Start", "Jumping_Start", SubResource("AnimationNodeStateMachineTransition_pp3ub"), "Start", "Jumping_Up_Run_Start", SubResource("AnimationNodeStateMachineTransition_fccay")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b4c4s"]
+animation = &"Jumping/Land"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gval2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fccay"]
+states/Jumping_Land/node = SubResource("AnimationNodeAnimation_b4c4s")
+states/Jumping_Land/position = Vector2(354, 93)
+transitions = ["Start", "Jumping_Land", SubResource("AnimationNodeStateMachineTransition_gval2")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hvrmv"]
+animation = &"Idle/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s6p02"]
+animation = &"Running/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jwk1p"]
+animation = &"Walking/mixamo_com"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_4drre"]
+min_space = 0.0
+max_space = 8.0
+value_label = "5"
+blend_point_0/node = SubResource("AnimationNodeAnimation_hvrmv")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"Idle_mixamo_com"
+blend_point_1/node = SubResource("AnimationNodeAnimation_s6p02")
+blend_point_1/pos = 8.0
+blend_point_1/name = &"Running_mixamo_com"
+blend_point_2/node = SubResource("AnimationNodeAnimation_jwk1p")
+blend_point_2/pos = 3.0
+blend_point_2/name = &"Walking_mixamo_com"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b4c4s"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ygpx5"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gu4pp"]
+switch_mode = 2
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hvrmv"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nb0oj"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2idcw"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jwk1p"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qpnjb"]
+states/End/position = Vector2(971, 89)
+states/Fall/node = SubResource("AnimationNodeStateMachine_gval2")
+states/Fall/position = Vector2(774.95856, 277)
+states/Jump/node = SubResource("AnimationNodeStateMachine_ygpx5")
+states/Jump/position = Vector2(759.95856, 116)
+states/Land/node = SubResource("AnimationNodeStateMachine_fccay")
+states/Land/position = Vector2(478, 260)
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_4drre")
+states/Locomotion/position = Vector2(478, 116)
+states/Start/position = Vector2(177, 100)
+transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_b4c4s"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_ygpx5"), "Land", "Locomotion", SubResource("AnimationNodeStateMachineTransition_gu4pp"), "Locomotion", "Fall", SubResource("AnimationNodeStateMachineTransition_hvrmv"), "Locomotion", "Jump", SubResource("AnimationNodeStateMachineTransition_nb0oj"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_2idcw"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_jwk1p")]
+graph_offset = Vector2(28.95856, 58.577415)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=2112220693 node_paths=PackedStringArray("camera_target", "Body", "Collision", "state_machine") groups=["player"]]
+script = ExtResource("1_3qydi")
+camera_target = NodePath("CameraTarget")
+Body = NodePath("Pivot")
+Collision = NodePath("CollisionShape3D")
+state_machine = NodePath("FSM Controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2053353705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11669922, 0)
+shape = SubResource("CapsuleShape3D_1o7ty")
+
+[node name="CameraTarget" type="Node3D" parent="." unique_id=830739494]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 3.172002, 3.921145)
+
+[node name="FSM Controller" type="Node" parent="." unique_id=1961714175]
+script = ExtResource("2_b81j7")
+metadata/_custom_type_script = "uid://csm54abfsq2by"
+
+[node name="PlayerIdleState" type="Node" parent="FSM Controller" unique_id=1461355266]
+script = ExtResource("3_xvd1d")
+metadata/_custom_type_script = "uid://bn55cer6xpfvp"
+
+[node name="PlayerWalkState" type="Node" parent="FSM Controller" unique_id=1670888848]
+script = ExtResource("4_4wqms")
+metadata/_custom_type_script = "uid://bn55cer6xpfvp"
+
+[node name="PlayerTurnState" type="Node" parent="FSM Controller" unique_id=1775256975]
+script = ExtResource("5_turn")
+metadata/_custom_type_script = "uid://bn55cer6xpfvp"
+
+[node name="PlayerJumpState" type="Node" parent="FSM Controller" unique_id=1152515540]
+script = ExtResource("6_jump")
+metadata/_custom_type_script = "uid://bn55cer6xpfvp"
+
+[node name="PlayerFallState" type="Node" parent="FSM Controller" unique_id=1721160903]
+script = ExtResource("7_fall")
+metadata/_custom_type_script = "uid://bn55cer6xpfvp"
+
+[node name="PlayerAttackState" type="Node" parent="FSM Controller" unique_id=1309806407]
+script = ExtResource("8_attack")
+metadata/_custom_type_script = "uid://bn55cer6xpfvp"
+
+[node name="PlayerAnimator" type="Node" parent="." unique_id=599780596 node_paths=PackedStringArray("player", "anim_tree")]
+script = ExtResource("9_mt1mx")
+player = NodePath("..")
+anim_tree = NodePath("../AnimationTree")
+metadata/_custom_type_script = "uid://b5i2atrb6amxn"
+
+[node name="Pivot" type="Node3D" parent="." unique_id=2039706007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0034167, 0)
+
+[node name="X Bot" parent="Pivot" unique_id=556807148 instance=ExtResource("9_o2c5d")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="GeneralSkeleton" parent="Pivot/X Bot" index="0" unique_id=192132731]
+bones/0/position = Vector3(-7.727291e-08, 1.0427487, 0.015543158)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/7/rotation = Quaternion(0.5, -0.5, -0.5, -0.5)
+bones/8/rotation = Quaternion(0, 1, 0, 0)
+bones/9/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
+bones/10/rotation = Quaternion(0, -0.70710677, 0, 0.70710677)
+bones/11/rotation = Quaternion(-0.21418673, -0.67388725, -0.21418673, 0.67388725)
+bones/12/rotation = Quaternion(-1.4901163e-08, 0, 0, 1)
+bones/13/rotation = Quaternion(0, 0, 0, 1)
+bones/14/scale = Vector3(1.0006067, 1.0004878, 1.0001218)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/16/rotation = Quaternion(0, 0, 0, 1)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/19/rotation = Quaternion(0, 0, 0, 1)
+bones/20/rotation = Quaternion(0, 0, 0, 1)
+bones/21/rotation = Quaternion(0, 0, 0, 1)
+bones/23/rotation = Quaternion(0, 0, 0, 1)
+bones/24/rotation = Quaternion(0, 0, 0, 1)
+bones/25/rotation = Quaternion(0, 0, 0, 1)
+bones/27/rotation = Quaternion(0, 0, 0, 1)
+bones/28/rotation = Quaternion(0, 0, 0, 1)
+bones/29/rotation = Quaternion(0, 0, 0, 1)
+bones/31/rotation = Quaternion(0.5, 0.5, 0.5, -0.5)
+bones/32/rotation = Quaternion(0, 1, 0, 0)
+bones/33/rotation = Quaternion(0, -0.70710677, 0, 0.70710677)
+bones/34/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
+bones/35/rotation = Quaternion(-0.21418673, 0.67388725, 0.21418673, 0.67388725)
+bones/36/rotation = Quaternion(-1.4901163e-08, 0, 0, 1)
+bones/37/rotation = Quaternion(0, 0, 0, 1)
+bones/38/scale = Vector3(1.0006074, 1.0004872, 1.0001218)
+bones/39/rotation = Quaternion(0, 0, 0, 1)
+bones/40/rotation = Quaternion(0, 0, 0, 1)
+bones/41/rotation = Quaternion(0, 0, 0, 1)
+bones/43/rotation = Quaternion(0, 0, 0, 1)
+bones/44/rotation = Quaternion(0, 0, 0, 1)
+bones/45/rotation = Quaternion(0, 0, 0, 1)
+bones/47/rotation = Quaternion(0, 0, 0, 1)
+bones/48/rotation = Quaternion(0, 0, 0, 1)
+bones/51/rotation = Quaternion(0, 0, 0, 1)
+bones/52/rotation = Quaternion(0, 0, 0, 1)
+bones/53/rotation = Quaternion(0, 0, 0, 1)
+bones/55/rotation = Quaternion(0, 0, 1, 0)
+bones/56/rotation = Quaternion(0, 1, 0, 0)
+bones/57/rotation = Quaternion(0, 0.70710677, -0.70710677, 0)
+bones/58/rotation = Quaternion(0, 1, 0, 0)
+bones/60/rotation = Quaternion(0, 0, 1, 0)
+bones/61/rotation = Quaternion(0, 1, 0, 0)
+bones/62/rotation = Quaternion(0, 0.70710677, -0.70710677, 0)
+bones/63/rotation = Quaternion(0, 1, 0, 0)
+
+[node name="AnimationPlayer" parent="Pivot/X Bot" index="1" unique_id=400915229]
+libraries/Jumping = ExtResource("11_hvrmv")
+"libraries/Jumping Up_Run" = ExtResource("12_s6p02")
+libraries/Jumping_Up_Run = ExtResource("13_jwk1p")
+libraries/Walking = ExtResource("11_kf54i")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1363306253]
+root_node = NodePath("../Pivot/X Bot")
+tree_root = SubResource("AnimationNodeStateMachine_qpnjb")
+anim_player = NodePath("../Pivot/X Bot/AnimationPlayer")
+parameters/Locomotion/blend_position = 0.0
+
+[editable path="Pivot/X Bot"]

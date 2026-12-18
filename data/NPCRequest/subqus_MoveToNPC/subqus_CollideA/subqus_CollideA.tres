@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="quest" format=3 uid="uid://cttd587qw7e40"]
+
+[ext_resource type="Script" uid="uid://r63ab55ax1fd" path="res://data/Scripts/quest.gd" id="1_2hue7"]
+
+[resource]
+script = ExtResource("1_2hue7")
+childs_id = Array[String](["NPCRequest/subqus_MoveToNPC/subqus_CollideA/obj_MoveToA.tres"])
+Id = "NPCRequest/subqus_MoveToNPC/subqus_CollideA"
+parent_id = "NPCRequest/subqus_MoveToNPC"
+enabled = false
+type = 0

@@ -1,0 +1,6 @@
+Quest1
+Collect_A requires []
+Collect_B requires []
+Move_To_C requires []
+Collect_Hammer requires [Move_To_C] disabled
+Move_To_NPC requires [Collect_A,Collect_B,Collect_Hammer]

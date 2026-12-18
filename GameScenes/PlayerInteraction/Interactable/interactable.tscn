@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c7by3ep0jokc1"]
+
+[ext_resource type="Script" uid="uid://dblsytn8dugby" path="res://GameScenes/PlayerInteraction/Interactable/Interactable.gd" id="1_2p1p0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3s8jo"]
+
+[node name="Interactable" type="Node3D" unique_id=1186042182]
+script = ExtResource("1_2p1p0")
+
+[node name="InteractionVolume" type="Area3D" parent="." unique_id=2066303938]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionVolume" unique_id=1173054582]
+shape = SubResource("BoxShape3D_3s8jo")

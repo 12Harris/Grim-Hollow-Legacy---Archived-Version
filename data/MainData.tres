@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://c6lmw5gwbanlk"]
+
+[ext_resource type="Script" uid="uid://bjg77i2866fob" path="res://data/Scripts/objective.gd" id="1_1yevx"]
+[ext_resource type="Resource" uid="uid://capcd0pe2loqa" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_CollectHammer/obj_MoveToC.tres" id="2_oefjs"]
+[ext_resource type="Resource" uid="uid://qsakume0t8mo" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_CollectHammer/subqus_CollectHammer.tres" id="3_gfnsf"]
+[ext_resource type="Resource" uid="uid://c3ng1vrk0i15s" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_CollideA/obj_MoveToA.tres" id="4_2gx8k"]
+[ext_resource type="Resource" uid="uid://cttd587qw7e40" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_CollideA/subqus_CollideA.tres" id="5_m0yoa"]
+[ext_resource type="Resource" uid="uid://c1b5dhwn4cstp" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_CollideB/obj_MoveToB.tres" id="6_lmd5f"]
+[ext_resource type="Resource" uid="uid://y3hjosg6p0v7" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_CollideB/subqus_CollideB.tres" id="7_qx2bf"]
+[ext_resource type="Resource" uid="uid://dke0kfctrd5h6" path="res://data/NPCRequest/subqus_MoveToNPC/subqus_MoveToNPC.tres" id="8_v46hl"]
+[ext_resource type="Resource" uid="uid://bj6vf6veg0hgt" path="res://data/NPCRequest/quest_NPCRequest.tres" id="9_vly27"]
+[ext_resource type="Script" uid="uid://di74q1ljdftvv" path="res://data/QuestData.gd" id="10_0d108"]
+
+[resource]
+script = ExtResource("10_0d108")
+data = Dictionary[String, ExtResource("1_1yevx")]({
+"NPCRequest/quest_NPCRequest.tres": ExtResource("9_vly27"),
+"NPCRequest/subqus_MoveToNPC": ExtResource("8_v46hl"),
+"NPCRequest/subqus_MoveToNPC/subqus_CollectHammer": ExtResource("3_gfnsf"),
+"NPCRequest/subqus_MoveToNPC/subqus_CollectHammer/obj_MoveToC.tres": ExtResource("2_oefjs"),
+"NPCRequest/subqus_MoveToNPC/subqus_CollideA": ExtResource("5_m0yoa"),
+"NPCRequest/subqus_MoveToNPC/subqus_CollideA/obj_MoveToA.tres": ExtResource("4_2gx8k"),
+"NPCRequest/subqus_MoveToNPC/subqus_CollideB": ExtResource("7_qx2bf"),
+"NPCRequest/subqus_MoveToNPC/subqus_CollideB/obj_MoveToB.tres": ExtResource("6_lmd5f")
+})
+rootIds = Array[String](["NPCRequest/quest_NPCRequest.tres"])

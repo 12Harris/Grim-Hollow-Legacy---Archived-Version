@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bry7p7ht1qbo6"]
+
+[node name="Debug_UI" type="Control" unique_id=742933350]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Quest Description" type="Label" parent="." unique_id=578915684]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.64331955, 0.99999994, 0.61411154, 1)
+text = "1 )Collect Materials A and B
+2) Collect Hammer(in the forge)
+3) Return everything to NPC"
+
+[node name="Player Quest Progression" type="Label" parent="." unique_id=1952738659]
+layout_mode = 0
+offset_top = 88.0
+offset_right = 40.0
+offset_bottom = 111.0
+theme_override_colors/font_color = Color(8.1822276e-07, 0.89267206, 0, 1)
+
+[node name="CollectA" type="Label" parent="." unique_id=1053442305]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 40.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(8.1822276e-07, 0.89267206, 0, 1)
+
+[node name="CollectB" type="Label" parent="." unique_id=1368879755]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 40.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(8.1822276e-07, 0.89267206, 0, 1)
+
+[node name="MoveToC" type="Label" parent="." unique_id=1539218575]
+layout_mode = 0
+offset_top = 182.0
+offset_right = 40.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(8.1822276e-07, 0.89267206, 0, 1)
+
+[node name="CollectHammer" type="Label" parent="." unique_id=1782714607]
+layout_mode = 0
+offset_top = 217.0
+offset_right = 40.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(8.1822276e-07, 0.89267206, 0, 1)
+
+[node name="ReturnToNPC" type="Label" parent="." unique_id=1351445297]
+layout_mode = 0
+offset_top = 250.0
+offset_right = 40.0
+offset_bottom = 273.0
+theme_override_colors/font_color = Color(8.1822276e-07, 0.89267206, 0, 1)

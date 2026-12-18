@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cc45mtapu0t4b"]
+
+[ext_resource type="PackedScene" uid="uid://cbbt0gfcakhbl" path="res://GameScenes/Hammer/hammer.tscn" id="1_ar6yt"]
+[ext_resource type="PackedScene" uid="uid://dch5jxbpm66qx" path="res://UI/Cursor2d/Cursor2d.tscn" id="2_4kfiu"]
+[ext_resource type="Script" uid="uid://bjio0gquhn1ir" path="res://autoload/QuestManager/Objectives/BaseObjective.gd" id="3_0ab4h"]
+[ext_resource type="Script" uid="uid://dklqf6kx8isu6" path="res://autoload/QuestManager/Objectives/MoveObjective.gd" id="4_8j6ix"]
+[ext_resource type="Script" uid="uid://dng3k3em3hdy" path="res://autoload/QuestManager/Objectives/CollectObjective.gd" id="5_4vg85"]
+[ext_resource type="Script" uid="uid://chtj0ucno1ajc" path="res://Scripts/cube.gd" id="6_cube1"]
+[ext_resource type="PackedScene" uid="uid://cujbymx7lb0tg" path="res://UI/UI.tscn" id="8_ygiij"]
+[ext_resource type="Script" uid="uid://cwh5o6o252nch" path="res://UI/debug_ui.gd" id="9_jcmp7"]
+[ext_resource type="Script" uid="uid://dblil7c37onlu" path="res://GameScenes/QuestArea/QuestArea.gd" id="9_qarea"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1o7ty"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1o7ty"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5nq2"]
+size = Vector3(40, 1, 40.01419)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i5nq2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qwhrg"]
+size = Vector3(4.0492554, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xdrvg"]
+size = Vector3(1.3830185, 1.545166, 1.5614891)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qarea"]
+height = 3.0
+radius = 1.0
+
+[node name="Game_Scene2" type="Node3D" unique_id=1617849034]
+
+[node name="PlayerSpawnPosition" type="Node3D" parent="." unique_id=354279347]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, -17.890898, 0.86719036, 0.28033257)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1871329707]
+transform = Transform3D(-0.3697468, 0.72714674, 0.57839864, 0, -0.6225146, 0.7826082, 0.9291326, 0.28936687, 0.23017278, 18.840744, 10.051349, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=379149139]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+mesh = SubResource("PlaneMesh_1o7ty")
+
+[node name="StaticBody3DD" type="StaticBody3D" parent="Floor" unique_id=1123162165]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3DD" unique_id=261183188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_1o7ty")
+
+[node name="WorldExplorationExtents" type="Area3D" parent="." unique_id=387308568]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldExplorationExtents" unique_id=500136632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.113708496, 0, -0.008926392)
+shape = SubResource("BoxShape3D_i5nq2")
+
+[node name="TestCubes" type="Node3D" parent="." unique_id=309545727]
+
+[node name="Cube_C" type="MeshInstance3D" parent="TestCubes" unique_id=142493588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4638367, 0.41545868, -17.798616)
+mesh = SubResource("BoxMesh_i5nq2")
+script = ExtResource("6_cube1")
+quest_id = "MoveToNPC"
+objective_id = "MoveToC"
+
+[node name="Exit_Main" type="Node3D" parent="." unique_id=873037760]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.890898, 0.86719036, 0.28033257)
+
+[node name="Label3D" type="Label3D" parent="Exit_Main" unique_id=709946910]
+modulate = Color(0.87038714, 1.4439225e-06, 1.2513996e-06, 1)
+text = "Exit to Main"
+font_size = 128
+
+[node name="Area3D" type="Area3D" parent="Exit_Main" unique_id=601134192]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exit_Main/Area3D" unique_id=2052444801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06478882, 0, 0)
+shape = SubResource("BoxShape3D_qwhrg")
+
+[node name="Hammer" parent="." unique_id=1589835642 instance=ExtResource("1_ar6yt")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 1.3562222, 0.9161085, -17.740719)
+quest_id = "MoveToNPC"
+objective_id = "CollectHammer"
+
+[node name="Collision" parent="Hammer" index="0" unique_id=1774876593]
+transform = Transform3D(1.8541156, 0, 0, 0, 0.29687724, 0, 0, 0, 0.99999976, 0.6879382, 0.35321307, 0.08275223)
+shape = SubResource("BoxShape3D_xdrvg")
+
+[node name="Interactable" parent="Hammer" index="2" unique_id=1186042182]
+interaction_type = 0
+
+[node name="InteractionVolume" parent="Hammer/Interactable" index="0" unique_id=2066303938]
+monitoring = false
+monitorable = false
+
+[node name="CanvasLayer" parent="." unique_id=1239525826 instance=ExtResource("2_4kfiu")]
+
+[node name="Quests" type="Node" parent="." unique_id=1061357182]
+
+[node name="NPCRequest-Rootquest" type="Node" parent="Quests" unique_id=1858191345]
+script = ExtResource("3_0ab4h")
+objectiveId = "NPCRequest/quest_NPCRequest.tres"
+internalWeight = 0.1
+
+[node name="MoveToC" type="Node3D" parent="Quests" unique_id=958385347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4638367, 0.41545868, -17.798616)
+script = ExtResource("4_8j6ix")
+target_area = &"move_to_c"
+objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollectHammer/obj_MoveToC.tres"
+internalWeight = 0.8
+
+[node name="QuestArea" type="Area3D" parent="Quests/MoveToC" unique_id=1630817451]
+script = ExtResource("9_qarea")
+area_id = &"move_to_c"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quests/MoveToC/QuestArea" unique_id=1630817452]
+shape = SubResource("CylinderShape3D_qarea")
+
+[node name="CollectHammer" type="Node" parent="Quests" unique_id=1786747072]
+script = ExtResource("5_4vg85")
+objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollectHammer"
+internalWeight = 0.2
+metadata/_custom_type_script = "uid://dng3k3em3hdy"
+
+[node name="UI" parent="." unique_id=5438076 instance=ExtResource("8_ygiij")]
+
+[node name="Debug_UI" parent="UI" index="3" unique_id=266157600]
+script = ExtResource("9_jcmp7")
+
+[editable path="Hammer"]
+[editable path="Hammer/Interactable"]
+[editable path="UI"]
+[editable path="UI/Inventory_UI"]
+[editable path="UI/Debug_UI"]

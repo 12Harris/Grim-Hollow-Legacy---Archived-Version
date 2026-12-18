@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ciku7m3e10fle"]
+
+[ext_resource type="Script" uid="uid://blv5i11dxa1vo" path="res://UI/inventory_ui.gd" id="1_bvejo"]
+
+[node name="Inventory_UI" type="Control" unique_id=787404767]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_bvejo")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1690210531]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 0
+offset_left = 449.0
+offset_top = 205.0
+offset_right = 745.0
+offset_bottom = 501.0
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer" unique_id=321045194]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+columns = 3
+
+[node name="Slot1" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=272714369]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot2" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=2102111871]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot3" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=1146296351]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot4" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=2131876519]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot5" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=512799370]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot6" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=1083323704]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot7" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=1418488199]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot8" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=385745919]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot9" type="TextureRect" parent="PanelContainer/GridContainer" unique_id=1730291755]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5

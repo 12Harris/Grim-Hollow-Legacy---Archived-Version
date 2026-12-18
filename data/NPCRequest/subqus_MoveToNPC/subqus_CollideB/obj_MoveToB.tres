@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="objective" format=3 uid="uid://c1b5dhwn4cstp"]
+
+[ext_resource type="Script" uid="uid://bjg77i2866fob" path="res://data/Scripts/objective.gd" id="1_5qlud"]
+
+[resource]
+script = ExtResource("1_5qlud")
+Id = "NPCRequest/subqus_MoveToNPC/subqus_CollideB/obj_MoveToB.tres"
+parent_id = "NPCRequest/subqus_MoveToNPC/subqus_CollideB"
+completable = false
+metadata/_custom_type_script = "uid://bjg77i2866fob"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="objective" format=3 uid="uid://c3ng1vrk0i15s"]
+
+[ext_resource type="Script" uid="uid://bjg77i2866fob" path="res://data/Scripts/objective.gd" id="1_iesrx"]
+
+[resource]
+script = ExtResource("1_iesrx")
+Id = "NPCRequest/subqus_MoveToNPC/subqus_CollideA/obj_MoveToA.tres"
+parent_id = "NPCRequest/subqus_MoveToNPC/subqus_CollideA"
+description = "Here Info of boject"
+completable = false
+metadata/_custom_type_script = "uid://bjg77i2866fob"

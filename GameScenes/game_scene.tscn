@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://x1wdhu38t0y0"]
+
+[ext_resource type="Script" uid="uid://dd0dl2yte0g8r" path="res://autoload/GameState.gd" id="1_e32lr"]
+[ext_resource type="Script" uid="uid://64mbbevct7yl" path="res://autoload/SpawnManager.gd" id="2_edujn"]
+[ext_resource type="PackedScene" uid="uid://dch5jxbpm66qx" path="res://UI/Cursor2d/Cursor2d.tscn" id="5_cp1r4"]
+[ext_resource type="ArrayMesh" uid="uid://cp24o48jita54" path="res://geometry/gh_cottage__vmf_import.mesh" id="5_m5do6"]
+[ext_resource type="Shape3D" uid="uid://yfuptfeul1hk" path="res://geometry/gh_cottage__vmf_collision_surface_prop_default.res" id="6_ee6vw"]
+
+[node name="Game_Scene2" type="Node3D" unique_id=1617849034]
+
+[node name="PlayerSpawnPosition" type="Node3D" parent="." unique_id=354279347]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, 0, 3.1703787, 0)
+
+[node name="GameState" type="Node" parent="." unique_id=438307203]
+script = ExtResource("1_e32lr")
+
+[node name="SpawnManager" type="Node" parent="." unique_id=548824088]
+script = ExtResource("2_edujn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1871329707]
+transform = Transform3D(-0.3697468, 0.72714674, 0.57839864, 0, -0.6225146, 0.7826082, 0.9291326, 0.28936687, 0.23017278, 18.840744, 10.051349, 0)
+
+[node name="VMFNode" type="Node3D" parent="." unique_id=52201894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.526154, 0, 0)
+
+[node name="Geometry" type="MeshInstance3D" parent="VMFNode" unique_id=1683702974]
+mesh = ExtResource("5_m5do6")
+
+[node name="surface_prop_default" type="StaticBody3D" parent="VMFNode/Geometry" unique_id=641134223]
+metadata/surface_prop = "default"
+
+[node name="collision" type="CollisionShape3D" parent="VMFNode/Geometry/surface_prop_default" unique_id=1444529594]
+shape = ExtResource("6_ee6vw")
+
+[node name="Entities" type="Node3D" parent="VMFNode" unique_id=1939239637]
+
+[node name="Cursor" parent="." unique_id=1239525826 instance=ExtResource("5_cp1r4")]
