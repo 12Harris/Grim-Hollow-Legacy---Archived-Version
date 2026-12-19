@@ -19,7 +19,7 @@ func show_inventory(inventorySet:BitSet):
 		displayInventoryItems(inventorySet)
 
 func displayInventoryItems(inventorySet:BitSet):
-	var startBit = (_currentPage-1)*Config.SET_BITS_PER_ENTRY
+	var startBit = (_currentPage-1)*MAX_ITEMS_PER_PAGE
 	var endBit = startBit+MAX_ITEMS_PER_PAGE
 	for bit in range(startBit, endBit+1):
 		if inventorySet.contains(bit):
