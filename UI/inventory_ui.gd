@@ -20,7 +20,7 @@ func show_inventory(inventorySet:BitSet):
 
 func displayInventoryItems(inventorySet:BitSet):
 	var startBit = (_currentPage-1)*Config.SET_BITS_PER_ENTRY
-	var endBit = startBit+Config.SET_BITS_PER_ENTRY-1
+	var endBit = startBit+MAX_ITEMS_PER_PAGE
 	for bit in range(startBit, endBit+1):
 		if inventorySet.contains(bit):
 			(_gridContainer.get_child(bit%MAX_ITEMS_PER_PAGE) as TextureRect).texture = _inventoryTextures[bit]
