@@ -32,34 +32,32 @@ func _ready() -> void:
 
 
 func debug_player_quest_progression(player_progression: float) -> void:
-	var scene := get_tree().current_scene
-	if not is_instance_valid(scene):
+	var ui := _get_debug_ui()
+	if ui == null:
 		return
-	_refresh_cache(scene)
 	if _progression_label == null:
-		_progression_label = _debug_ui.get_child(1)
+		_progression_label = ui.get_child(1)
 	if player_progression == _last_progression:
 		return
 	_last_progression = player_progression
 	_progression_label.text = "Player Progression: %.2f%%" % player_progression
 
 
-func debug_player_quest_objective_progression(objective: String, progression: float) -> void:
-	var scene := get_tree().current_scene
-	if not is_instance_valid(scene):
-		return
 
+func debug_player_quest_objective_progression(objective: String, progression: float) -> void:
 	var label_name := _resolve_label_name(objective)
 	if label_name.is_empty():
 		return
-
-	_refresh_cache(scene)
-	var debug_node: Label
-	if _label_cache.has(label_name):
-		debug_node = _label_cache[label_name]
-	else:
-		debug_node = _debug_ui.get_node_or_null(NodePath(label_name))
+	var ui := _get_debug_ui()
+	if ui == null:
+		return
+	var debug_node: Label = _label_cache.get(label_name)
+	if debug_node == null:
+		debug_node = ui.get_node_or_null(NodePath(label_name))
 		_label_cache[label_name] = debug_node
+	if debug_node != null and _last_value.get(label_name, NAN) != progression:
+		_last_value[label_name] = progression
+		debug_node.text = "%s: %.2f%%" % [debug_node.name, progression]
 
 	if debug_node != null:
 		if _last_value.get(label_name, NAN) == progression:
@@ -93,5 +91,7 @@ func _resolve_label_name(objective: String) -> StringName:
 	_label_name_by_objective[objective] = result
 	return result
 
-func register_ui(ui: Control) -> void:
-	_debug_ui = ui
+func _get_debug_ui() -> Node:
+	if not is_instance_valid(_debug_ui) and G_UI and G_UI.is_node_ready():
+		_debug_ui = G_UI._panels[Enums.UIPanel.DEBUG_UI]
+	return _debug_ui

@@ -3,9 +3,24 @@
 [ext_resource type="Script" uid="uid://c5s30esbs0lvu" path="res://UI/ui.gd" id="1_emcee"]
 [ext_resource type="PackedScene" uid="uid://ciku7m3e10fle" path="res://UI/inventory_ui.tscn" id="1_i0vk2"]
 [ext_resource type="PackedScene" uid="uid://bry7p7ht1qbo6" path="res://UI/debug_ui.tscn" id="3_q0uhn"]
+[ext_resource type="Script" uid="uid://bsfv8gwkqfuqx" path="res://UI/skill_tree_ui.gd" id="4_e707p"]
+[ext_resource type="Script" uid="uid://d0dounijcl8jf" path="res://UI/SkillLevelConnections.gd" id="5_f1fl4"]
+
+[sub_resource type="Gradient" id="Gradient_q0uhn"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0nivt"]
+gradient = SubResource("Gradient_q0uhn")
 
 [node name="UI" type="CanvasLayer" unique_id=5438076]
 script = ExtResource("1_emcee")
+
+[node name="TitleScreenTransition" type="TextureRect" parent="." unique_id=1855394997]
+modulate = Color(1, 1, 1, 0)
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_0nivt")
 
 [node name="Inventory_UI" parent="." unique_id=550949353 instance=ExtResource("1_i0vk2")]
 visible = false
@@ -16,21 +31,113 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
-[node name="QuestLog" type="Control" parent="." unique_id=139850420]
+[node name="QuestLog_UI" type="Control" parent="." unique_id=139850420]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="Debug_UI" parent="." unique_id=266157600 instance=ExtResource("3_q0uhn")]
+visible = false
+mouse_filter = 2
+
+[node name="Quest Description" parent="Debug_UI" index="0" unique_id=578915684]
+text = "1) Collect Materials A and B
+2) Collect Hammer(in the forge)
+3) Return everything to NPC"
+
+[node name="Player Quest Progression" parent="Debug_UI" index="1" unique_id=1952738659]
+offset_top = 96.0
+offset_bottom = 119.0
+
+[node name="CollectA" parent="Debug_UI" index="2" unique_id=1053442305]
+offset_top = 128.0
+offset_bottom = 151.0
+
+[node name="CollectB" parent="Debug_UI" index="3" unique_id=1368879755]
+offset_top = 160.0
+offset_bottom = 183.0
+
+[node name="MoveToC" parent="Debug_UI" index="4" unique_id=1539218575]
+offset_top = 190.0
+offset_bottom = 213.0
+
+[node name="CollectHammer" parent="Debug_UI" index="5" unique_id=1782714607]
+offset_top = 225.0
+offset_bottom = 248.0
+
+[node name="ReturnToNPC" parent="Debug_UI" index="6" unique_id=1351445297]
+offset_top = 258.0
+offset_bottom = 281.0
 
 [node name="SaveButton" type="Button" parent="." unique_id=2071734131]
-offset_left = 1032.0
-offset_right = 1148.0
+visible = false
+offset_left = 840.0
+offset_right = 956.0
 offset_bottom = 31.0
 text = "Save Progress"
+
+[node name="SkillTree_UI" type="Control" parent="." unique_id=394445454]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_top = 112.0
+offset_right = 40.0
+offset_bottom = 152.0
+script = ExtResource("4_e707p")
+
+[node name="PointsLabel" type="Label" parent="SkillTree_UI" unique_id=1436381405]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SkillConnections" type="Control" parent="SkillTree_UI" unique_id=810504598]
+anchors_preset = 0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 80.0
+script = ExtResource("5_f1fl4")
+
+[node name="SkillLevels" type="VBoxContainer" parent="SkillTree_UI" unique_id=1120259651]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 80.0
+theme_override_constants/separation = 100
+
+[node name="PlayerProgress_UI" type="Control" parent="." unique_id=1609950548]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerProgress_UI" unique_id=1508260451]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 32
+
+[node name="PlayerLevel" type="Label" parent="PlayerProgress_UI/HBoxContainer" unique_id=799731964]
+layout_mode = 2
+text = "Level: 1"
+
+[node name="PlayerXP" type="HBoxContainer" parent="PlayerProgress_UI/HBoxContainer" unique_id=1632077136]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PlayerProgress_UI/HBoxContainer/PlayerXP" unique_id=948186564]
+layout_mode = 2
+text = "XP: "
+
+[node name="ProgressBar" type="ProgressBar" parent="PlayerProgress_UI/HBoxContainer/PlayerXP" unique_id=2090069997]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 8
 
 [editable path="Inventory_UI"]
 [editable path="Debug_UI"]

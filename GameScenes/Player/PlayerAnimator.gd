@@ -13,11 +13,12 @@ const TRAVEL_BY_STATE := {
 	PlayerController.STATE_TURN: &"Locomotion",
 	PlayerController.STATE_JUMP: &"Jump",
 	PlayerController.STATE_FALL: &"Fall",
+	PlayerController.STATE_ATTACK: &"Attack",
 }
 
-const BLEND_PATH := &"parameters/Locomotion/blend_position"
-const PLAYBACK_PATH := &"parameters/playback"
-const JUMP_PLAYBACK_PATH := &"parameters/Jump/playback"
+const BLEND_PATH := &"parameters/AnimationNodeStateMachine/Locomotion/blend_position"
+const PLAYBACK_PATH := &"parameters/AnimationNodeStateMachine/playback"
+const JUMP_PLAYBACK_PATH := &"parameters/AnimationNodeStateMachine/Jump/playback"
 const ONESHOT_PATH := &"parameters/OneShot/request"
 
 var _playback: AnimationNodeStateMachinePlayback
@@ -66,8 +67,8 @@ func _process(delta: float) -> void:
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
 	_blend = lerpf(_blend, speed, clampf(delta * 10.0, 0.0, 1.0))
 	anim_tree.set(BLEND_PATH, _blend)
-	print(anim_tree.get_path(), "<=>", anim_tree.get(&"parameters/Locomotion/blend_position"))
-	print("vel: ", player.velocity, " | blend: ", _blend, " | tree: ", anim_tree.get(BLEND_PATH))
+	#print(anim_tree.get_path(), "<=>", anim_tree.get(&"parameters/Locomotion/blend_position"))
+	#print("vel: ", player.velocity, " | blend: ", _blend, " | tree: ", anim_tree.get(BLEND_PATH))
 
 func is_attack_playing() -> bool:
 	return anim_tree.get(&"parameters/OneShot/active")

@@ -14,9 +14,6 @@ var game_scenes: Array[Node] = []
 var current_scene: Node = null
 var scene_transition_completed := true
 
-signal on_current_scene_loaded();
-
-
 ## Exit -> Name of the exit in the target scene where the player reappears.
 var scene_exits: Dictionary[String, String] = {
 	"Exit_Forge": "Exit_Main",
@@ -50,15 +47,22 @@ func on_scene_exited(exit: String) -> void:
 	G_GameManager.set_player_spawn_position()
 	await get_tree().create_timer(0.1).timeout
 	scene_transition_completed = true
-	on_current_scene_loaded.emit()
-
 
 func load_scene(scenePath: String, isSavedScene:bool = false) -> void:
 	scene_transition_completed = isSavedScene
 	G_PlayerProgressionSystem.pause_progression = true
+	G_InputManager.set_active(false) 
 	get_tree().change_scene_to_file(scenePath)
+	
+	var old_scene_path:=""
+	if current_scene != null:
+		G_Events.on_scene_swapping.emit(current_scene.scene_file_path,scenePath)
+		old_scene_path=current_scene.scene_file_path
 	await get_tree().scene_changed
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	set_current_scene(get_tree().current_scene)
 	G_PlayerProgressionSystem.pause_progression = false
+	G_InputManager.set_active(true)   
+	print("4 before level")
+	G_GameState.set_level_from_path(get_tree().current_scene.scene_file_path)

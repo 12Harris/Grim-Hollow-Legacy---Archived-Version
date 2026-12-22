@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://cqgvcvuk4vs0f"]
+
+[ext_resource type="Script" uid="uid://dymhoqphxs4hx" path="res://data/skills/AbilityData.gd" id="1_af07v"]
+
+[resource]
+script = ExtResource("1_af07v")
+minLevel = 6
+maxLevel = 11
+id = "HeavyBlow"
+requires_id = "HammerStrike"
+base_multiplier = 1.6
+multiplier_per_rank = 0.15
+cooldown = 4.0
+metadata/_custom_type_script = "uid://dymhoqphxs4hx"

@@ -1,7 +1,6 @@
 class_name PlayerState
 extends ReusableFSMState
 
-
 ## Common base for all player states.
 ## Contains the movement components required by multiple states
 ## (gravity, jumping, running, slowing down), so that they do not have to be duplicated in every state.
@@ -62,14 +61,11 @@ func current_speed() -> float:
 func move_horizontal(delta: float, restrict_direction:bool=false) -> void:
 	var direction := player.deltaPosition.normalized() if restrict_direction else player.move_direction
 	if direction == Vector3.ZERO:
-		print("zero dir")
 		decelerate()
 		return
 	
 	var s := current_speed() * player.move_vector.length()
 	
-	if restrict_direction:
-		print("S: ", s)
 	var target_angle := (-player.global_transform.basis.z).signed_angle_to(direction, Vector3.UP)
 	var max_turn := player.TURN_RATE * delta
 	player.Body.rotation.y = rotate_toward(player.Body.rotation.y, target_angle, max_turn)

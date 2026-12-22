@@ -16,6 +16,10 @@ var _exploration_shape: BoxShape3D = null
 
 ### Implement interaction code here
 func calculate_progress(playerController: PlayerController) -> void:
+	
+	if obj == null:
+		return
+		
 	if obj.completed and obj.completable:
 		return
 
@@ -40,6 +44,9 @@ func calculate_progress(playerController: PlayerController) -> void:
 
 ## Completes this objective immediately (via the Event-Bus: area_entered / npc_talked).
 func complete() -> void:
+	if obj == null:
+		return
+		
 	if obj.completed:
 		return
 	if not obj.master_enable or not obj.enabled:

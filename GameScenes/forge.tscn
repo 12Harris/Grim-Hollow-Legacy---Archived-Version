@@ -6,8 +6,6 @@
 [ext_resource type="Script" uid="uid://dklqf6kx8isu6" path="res://autoload/QuestManager/Objectives/MoveObjective.gd" id="4_8j6ix"]
 [ext_resource type="Script" uid="uid://dng3k3em3hdy" path="res://autoload/QuestManager/Objectives/CollectObjective.gd" id="5_4vg85"]
 [ext_resource type="Script" uid="uid://chtj0ucno1ajc" path="res://Scripts/cube.gd" id="6_cube1"]
-[ext_resource type="PackedScene" uid="uid://cujbymx7lb0tg" path="res://UI/UI.tscn" id="8_ygiij"]
-[ext_resource type="Script" uid="uid://cwh5o6o252nch" path="res://UI/debug_ui.gd" id="9_jcmp7"]
 [ext_resource type="Script" uid="uid://dblil7c37onlu" path="res://GameScenes/QuestArea/QuestArea.gd" id="9_qarea"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1o7ty"]
@@ -94,8 +92,6 @@ interaction_type = 0
 monitoring = false
 monitorable = false
 
-[node name="CanvasLayer" parent="." unique_id=1239525826 instance=ExtResource("2_4kfiu")]
-
 [node name="Quests" type="Node" parent="." unique_id=1061357182]
 
 [node name="NPCRequest-Rootquest" type="Node" parent="Quests" unique_id=1858191345]
@@ -123,13 +119,11 @@ objectiveId = "NPCRequest/subqus_MoveToNPC/subqus_CollectHammer"
 internalWeight = 0.2
 metadata/_custom_type_script = "uid://dng3k3em3hdy"
 
-[node name="UI" parent="." unique_id=5438076 instance=ExtResource("8_ygiij")]
+[node name="CanvasLayer" parent="." unique_id=1239525826 instance=ExtResource("2_4kfiu")]
 
-[node name="Debug_UI" parent="UI" index="3" unique_id=266157600]
-script = ExtResource("9_jcmp7")
+[node name="Cursor2D" parent="CanvasLayer" index="0" unique_id=144587063]
+mouse_filter = 2
 
 [editable path="Hammer"]
 [editable path="Hammer/Interactable"]
-[editable path="UI"]
-[editable path="UI/Inventory_UI"]
-[editable path="UI/Debug_UI"]
+[editable path="CanvasLayer"]

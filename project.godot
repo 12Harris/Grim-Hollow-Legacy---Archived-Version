@@ -17,23 +17,25 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+G_Util="*uid://di66a8yeafnts"
+G_Events="*uid://dbmiq6fwj6b55"
 G_GameManager="*uid://cah4ipjmeiigg"
 G_GameState="*uid://dd0dl2yte0g8r"
 G_SceneManager="*uid://utsdl8rxil5d"
 G_QuestSystem="*uid://kebaocyyr3b4"
 G_PlayerProgressionSystem="*uid://cbxr3juruc5ab"
-G_DebugSystem="*uid://djhg6wxrjti5d"
 G_InputManager="*uid://cgxeeqxmgd0no"
 QuestManager="*uid://ctmignrabyror"
 SpawnManager="*uid://64mbbevct7yl"
-G_Util="*uid://di66a8yeafnts"
-G_Events="*uid://dbmiq6fwj6b55"
 G_UI="*uid://cujbymx7lb0tg"
+G_DebugSystem="*uid://djhg6wxrjti5d"
 G_Sound="*uid://1vwjhjpkma8t"
 G_SaveSystem="*uid://bvxshpr0scd7p"
 
 [display]
 
+window/size/viewport_width=960
+window/size/viewport_height=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -126,10 +128,21 @@ look_down={
 "events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":3,"axis_value":1.0,"script":null)
 ]
 }
+inventory={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":73,"key_label":0,"unicode":105,"location":0,"echo":false,"script":null)
+]
+}
+skilltree={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":75,"key_label":0,"unicode":107,"location":0,"echo":false,"script":null)
+]
+}
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

@@ -13,7 +13,7 @@ extends CharacterBody3D
 @export var Body: Node3D
 @export var Collision: Node3D
 @onready var pivot: Node3D = $Pivot
-
+@onready var animator:=$PlayerAnimator
 const min_pitch: float = -89.0
 const max_pitch: float = 89.0
 
@@ -29,10 +29,10 @@ const STATE_TURN := &"PlayerTurnState"
 const STATE_JUMP := &"PlayerJumpState"
 const STATE_FALL := &"PlayerFallState"
 const STATE_ATTACK := &"PlayerAttackState"
-
 const COYOTE_TIME: float = .15
-var coyote_timer: float = 0.0
 
+var coyote_timer: float = 0.0
+var player_camera: PlayerCamera
 
 ## The player's FSM; the movement itself is contained within the states (GameScenes/Player/fsm).
 @export var state_machine: ReusableFSMController
@@ -54,8 +54,15 @@ var _pitch := 0.0
 var oldPosition:Vector3 = Vector3.ZERO
 var deltaPosition:Vector3 = Vector3.ZERO
 
-@onready var animator:=$PlayerAnimator
+#character progression
+var level:=1
+var total_xp:=0.0
+var min_xp:=0.0
+@onready var _stat_controller:=$StatController
+@onready var _weapon_controller:=$WeaponController
+@onready var skill_tree:=$SkillTree
 
+var attacking := false
 func _ready() -> void:
 	_last_rotation = rotation
 	player_interaction = PlayerInteraction.new()
@@ -66,6 +73,9 @@ func _ready() -> void:
 	state_machine.change_state(STATE_IDLE, self)
 	_yaw = camera_target.rotation.y
 	_pitch = camera_target.rotation.x
+	G_Events.on_scene_swapping.connect(on_scene_swapping)
+	G_Events.level_changed.connect(on_level_changed)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	var motion := event as InputEventMouseMotion
@@ -96,10 +106,15 @@ func _process(delta: float) -> void:
 	elif mouse_x <= 0:
 		mouse_reached_screen_border = true
 		_yaw += BORDER_TURN_STEP * mouse_sensitivity
+		
+	var c := get_viewport().gui_get_hovered_control()
+	if c: print("hovered: ", c.get_path())
 
 	if mouse_reached_screen_border:
 		_apply_camera_rotation()
 		_notify_rotation_started()
+	
+	
 
 func _physics_process(delta: float) -> void:
 	
@@ -181,3 +196,32 @@ func to_dict() -> Dictionary:
 
 func can_coyote_jump() -> bool:
 	return coyote_timer > 0.0
+
+func set_active(active: bool) -> void:
+	set_process(active)
+	set_process_unhandled_input(active)
+	
+func on_scene_swapping(old_scene_path, new_scene_path):
+	set_active(false)
+
+
+## Re-enable mouse look / border turning once the new scene is loaded
+## (mirrors PlayerCamera.on_level_changed).
+func on_level_changed(_new_level: Enums.Level) -> void:
+	set_active(true)
+	
+func gain_experience(xp:float):
+	total_xp += xp
+	while total_xp >= _stat_controller.xp_required(level):
+		print("player leveled up")
+		min_xp = _stat_controller.xp_required(level)
+		level += 1
+		G_Events.character_leveled_up.emit(level)
+	G_UI.update_player_progress(level,total_xp, min_xp,_stat_controller.xp_required(level))
+
+func attempt_attack():
+	if _weapon_controller.weapon_entered_enemy:
+		attacking = true
+		return true
+	return false
+	

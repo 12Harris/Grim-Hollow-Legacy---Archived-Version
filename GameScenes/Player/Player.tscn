@@ -10,14 +10,32 @@
 [ext_resource type="Script" uid="uid://c5n6gqkmkem8q" path="res://GameScenes/Player/fsm/player_attack_state.gd" id="8_attack"]
 [ext_resource type="Script" uid="uid://b5i2atrb6amxn" path="res://GameScenes/Player/PlayerAnimator.gd" id="9_mt1mx"]
 [ext_resource type="PackedScene" uid="uid://cmnlkerumx5bp" path="res://GameScenes/Player/x_bot.tscn" id="9_o2c5d"]
+[ext_resource type="AnimationLibrary" uid="uid://2c4tb52ib7h6" path="res://assets/Player/anims/Attack.fbx" id="11_3xskh"]
 [ext_resource type="AnimationLibrary" uid="uid://c627acnmuecbv" path="res://assets/Player/anims/Jumping.fbx" id="11_hvrmv"]
 [ext_resource type="AnimationLibrary" uid="uid://dkxuqlbyqggah" path="res://assets/Player/anims/Walking.fbx" id="11_kf54i"]
 [ext_resource type="AnimationLibrary" uid="uid://dquvs6vqi25ww" path="res://assets/Player/anims/Jumping Up_Run.fbx" id="12_s6p02"]
 [ext_resource type="AnimationLibrary" uid="uid://cfv6i74tqehoe" path="res://assets/Player/anims/Jumping_Up_Run.fbx" id="13_jwk1p"]
+[ext_resource type="Script" uid="uid://bhgun5rqwvuir" path="res://GameScenes/Player/Abilities/skill_tree.gd" id="15_ygpx5"]
+[ext_resource type="Script" uid="uid://dymhoqphxs4hx" path="res://data/skills/AbilityData.gd" id="16_nb0oj"]
+[ext_resource type="Resource" uid="uid://cqgvcvuk4vs0f" path="res://data/skills/HeavyBlow.tres" id="17_j23ly"]
+[ext_resource type="Resource" uid="uid://bt2adix0ic21p" path="res://data/skills/HammerStrike.tres" id="18_2idcw"]
+[ext_resource type="Resource" uid="uid://bbf302d4mhwjr" path="res://data/skills/Shockwave.tres" id="19_gu4pp"]
+[ext_resource type="Resource" uid="uid://b35qrgl7k5st6" path="res://data/skills/HeatResistance.tres" id="20_3xskh"]
+[ext_resource type="Resource" uid="uid://6x6dphd1dqo2" path="res://data/skills/ArmorBreaker.tres" id="21_13n8p"]
+[ext_resource type="Script" uid="uid://b7it625dxnqy7" path="res://StatController.gd" id="22_nb0oj"]
+[ext_resource type="Script" uid="uid://by54wn2vys3mh" path="res://weapon_controller.gd" id="23_j23ly"]
+[ext_resource type="Script" uid="uid://bdimcv6fwrrfx" path="res://weapon.gd" id="24_2idcw"]
+[ext_resource type="Resource" uid="uid://bkv6gpnhclaeo" path="res://Sword.tres" id="25_gu4pp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1o7ty"]
 radius = 0.30810547
 height = 1.7666016
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xskh"]
+size = Vector3(0.6791992, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0nivt"]
+size = Vector3(0.6791992, 1, 1)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4drre"]
 animation = &"Jumping/Fall"
@@ -120,7 +138,26 @@ states/Start/position = Vector2(177, 100)
 transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_b4c4s"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_ygpx5"), "Land", "Locomotion", SubResource("AnimationNodeStateMachineTransition_gu4pp"), "Locomotion", "Fall", SubResource("AnimationNodeStateMachineTransition_hvrmv"), "Locomotion", "Jump", SubResource("AnimationNodeStateMachineTransition_nb0oj"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_2idcw"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_jwk1p")]
 graph_offset = Vector2(28.95856, 58.577415)
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3xskh"]
+animation = &"Attack/mixamo_com"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_13n8p"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_wkxyv"]
+graph_offset = Vector2(25.109192, 55.208633)
+nodes/output/position = Vector2(960, 100)
+nodes/AnimationNodeStateMachine/node = SubResource("AnimationNodeStateMachine_qpnjb")
+nodes/AnimationNodeStateMachine/position = Vector2(400, 40)
+nodes/Attack/node = SubResource("AnimationNodeAnimation_3xskh")
+nodes/Attack/position = Vector2(440, 280)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_13n8p")
+nodes/OneShot/position = Vector2(760, 80)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"AnimationNodeStateMachine", &"OneShot", 1, &"Attack"]
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=2112220693 node_paths=PackedStringArray("camera_target", "Body", "Collision", "state_machine") groups=["player"]]
+floor_max_angle = 1.3962634
 script = ExtResource("1_3qydi")
 camera_target = NodePath("CameraTarget")
 Body = NodePath("Pivot")
@@ -174,63 +211,85 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0034167, 0)
 [node name="X Bot" parent="Pivot" unique_id=556807148 instance=ExtResource("9_o2c5d")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="GeneralSkeleton" parent="Pivot/X Bot" index="0" unique_id=192132731]
-bones/0/position = Vector3(-7.727291e-08, 1.0427487, 0.015543158)
-bones/0/rotation = Quaternion(0, 0, 0, 1)
-bones/1/rotation = Quaternion(0, 0, 0, 1)
-bones/2/rotation = Quaternion(0, 0, 0, 1)
-bones/3/rotation = Quaternion(0, 0, 0, 1)
-bones/4/rotation = Quaternion(0, 0, 0, 1)
-bones/5/rotation = Quaternion(0, 0, 0, 1)
-bones/7/rotation = Quaternion(0.5, -0.5, -0.5, -0.5)
-bones/8/rotation = Quaternion(0, 1, 0, 0)
-bones/9/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
-bones/10/rotation = Quaternion(0, -0.70710677, 0, 0.70710677)
-bones/11/rotation = Quaternion(-0.21418673, -0.67388725, -0.21418673, 0.67388725)
-bones/12/rotation = Quaternion(-1.4901163e-08, 0, 0, 1)
+[node name="GeneralSkeleton" parent="Pivot/X Bot" index="0" unique_id=1521457105]
+bones/0/position = Vector3(-0.0062218034, 0.9721, 0.0058034146)
+bones/0/rotation = Quaternion(-0.03869421, -0.37024269, -0.015730858, 0.9279956)
+bones/1/rotation = Quaternion(0.047924276, 0.040732205, -0.006487407, 0.9979991)
+bones/2/rotation = Quaternion(0.09581312, 0.08090185, -0.017467875, 0.9919524)
+bones/3/rotation = Quaternion(0.09581315, 0.08090174, -0.01746785, 0.9919524)
+bones/4/rotation = Quaternion(-0.01595838, -0.010877093, 0.0018113301, 0.9998119)
+bones/5/rotation = Quaternion(-0.036882613, 0.17771631, -0.007994548, 0.9833579)
+bones/7/rotation = Quaternion(0.48669404, -0.48972112, -0.57204574, -0.44279316)
+bones/8/rotation = Quaternion(0.18695913, 0.8422119, -0.49800268, -0.087856)
+bones/9/rotation = Quaternion(0.29975072, 0.66772854, -0.21364859, 0.6470257)
+bones/10/rotation = Quaternion(0.10373658, -0.7324461, 0.02233362, 0.6725049)
+bones/11/rotation = Quaternion(-0.19737229, -0.63051987, -0.16200769, 0.7329682)
+bones/12/rotation = Quaternion(0.17149653, -0.08307559, -0.013637224, 0.9815811)
 bones/13/rotation = Quaternion(0, 0, 0, 1)
 bones/14/scale = Vector3(1.0006067, 1.0004878, 1.0001218)
-bones/15/rotation = Quaternion(0, 0, 0, 1)
-bones/16/rotation = Quaternion(0, 0, 0, 1)
+bones/15/rotation = Quaternion(0.03974419, 0.010195932, 0.00810578, 0.99912506)
+bones/16/rotation = Quaternion(0.14624655, 0.00012305962, 0.009909702, 0.9891986)
 bones/17/rotation = Quaternion(0, 0, 0, 1)
-bones/19/rotation = Quaternion(0, 0, 0, 1)
-bones/20/rotation = Quaternion(0, 0, 0, 1)
+bones/19/rotation = Quaternion(0.111654714, 0.008491601, 0.025109706, 0.9933935)
+bones/20/rotation = Quaternion(0.27117467, 0.001452483, -0.017473426, 0.96237046)
 bones/21/rotation = Quaternion(0, 0, 0, 1)
-bones/23/rotation = Quaternion(0, 0, 0, 1)
-bones/24/rotation = Quaternion(0, 0, 0, 1)
+bones/23/rotation = Quaternion(0.19144776, -0.008199736, 0.06751895, 0.97914344)
+bones/24/rotation = Quaternion(0.32413876, -0.0023910312, -0.03418293, 0.94538885)
 bones/25/rotation = Quaternion(0, 0, 0, 1)
-bones/27/rotation = Quaternion(0, 0, 0, 1)
-bones/28/rotation = Quaternion(0, 0, 0, 1)
+bones/27/rotation = Quaternion(0.20734204, -0.011130419, 0.09202895, 0.9738666)
+bones/28/rotation = Quaternion(0.35284394, -0.012360121, -0.06894349, 0.9330569)
 bones/29/rotation = Quaternion(0, 0, 0, 1)
-bones/31/rotation = Quaternion(0.5, 0.5, 0.5, -0.5)
-bones/32/rotation = Quaternion(0, 1, 0, 0)
-bones/33/rotation = Quaternion(0, -0.70710677, 0, 0.70710677)
-bones/34/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
-bones/35/rotation = Quaternion(-0.21418673, 0.67388725, 0.21418673, 0.67388725)
-bones/36/rotation = Quaternion(-1.4901163e-08, 0, 0, 1)
+bones/31/rotation = Quaternion(0.519959, 0.4651379, 0.5232893, -0.48934412)
+bones/32/rotation = Quaternion(0.044136368, 0.83676374, -0.53481215, 0.108877905)
+bones/33/rotation = Quaternion(0.28788066, -0.5961013, 0.30022204, 0.6867713)
+bones/34/rotation = Quaternion(-0.10083825, 0.78991026, 0.12202163, 0.59243906)
+bones/35/rotation = Quaternion(-0.12105707, 0.73246896, 0.22002082, 0.6327917)
+bones/36/rotation = Quaternion(0.0011965991, 0.0021745851, -0.0050045624, 0.9999844)
 bones/37/rotation = Quaternion(0, 0, 0, 1)
 bones/38/scale = Vector3(1.0006074, 1.0004872, 1.0001218)
-bones/39/rotation = Quaternion(0, 0, 0, 1)
-bones/40/rotation = Quaternion(0, 0, 0, 1)
+bones/39/rotation = Quaternion(0.04613228, -0.0068027177, 0.060933523, 0.9970521)
+bones/40/rotation = Quaternion(0.15456013, -0.001025158, -0.005545616, 0.9879674)
 bones/41/rotation = Quaternion(0, 0, 0, 1)
-bones/43/rotation = Quaternion(0, 0, 0, 1)
-bones/44/rotation = Quaternion(0, 0, 0, 1)
+bones/43/rotation = Quaternion(0.13405204, 0.003774776, -0.074918, 0.9881312)
+bones/44/rotation = Quaternion(0.19892547, -0.0013735432, 0.015188023, 0.97989607)
 bones/45/rotation = Quaternion(0, 0, 0, 1)
-bones/47/rotation = Quaternion(0, 0, 0, 1)
-bones/48/rotation = Quaternion(0, 0, 0, 1)
-bones/51/rotation = Quaternion(0, 0, 0, 1)
-bones/52/rotation = Quaternion(0, 0, 0, 1)
+bones/47/rotation = Quaternion(0.27450007, -0.0175035, -0.119856566, 0.9539275)
+bones/48/rotation = Quaternion(0.28395, 0.001724831, 0.024637498, 0.95852107)
+bones/51/rotation = Quaternion(0.2990232, -0.018739814, -0.15249999, 0.94179505)
+bones/52/rotation = Quaternion(0.34491068, 0.011590963, 0.04969829, 0.9372473)
 bones/53/rotation = Quaternion(0, 0, 0, 1)
-bones/55/rotation = Quaternion(0, 0, 1, 0)
-bones/56/rotation = Quaternion(0, 1, 0, 0)
-bones/57/rotation = Quaternion(0, 0.70710677, -0.70710677, 0)
-bones/58/rotation = Quaternion(0, 1, 0, 0)
-bones/60/rotation = Quaternion(0, 0, 1, 0)
-bones/61/rotation = Quaternion(0, 1, 0, 0)
-bones/62/rotation = Quaternion(0, 0.70710677, -0.70710677, 0)
-bones/63/rotation = Quaternion(0, 1, 0, 0)
+bones/55/rotation = Quaternion(-0.1253176, 0.021367954, 0.98397636, 0.12501788)
+bones/56/rotation = Quaternion(0.02462926, 0.95938563, -0.27148306, -0.07259171)
+bones/57/rotation = Quaternion(0.09729911, 0.56814855, -0.80999625, -0.10791827)
+bones/58/rotation = Quaternion(0.0031341242, 0.99987125, 0.015450615, -0.0030242517)
+bones/60/rotation = Quaternion(0.08005501, 0.2068934, 0.9699272, -0.10013852)
+bones/61/rotation = Quaternion(0.036358096, 0.9511074, -0.284373, -0.11491284)
+bones/62/rotation = Quaternion(-0.041390885, 0.67111385, -0.7387892, 0.045645904)
+bones/63/rotation = Quaternion(0.027698264, 0.9993921, 0.019531613, -0.008178815)
 
-[node name="AnimationPlayer" parent="Pivot/X Bot" index="1" unique_id=400915229]
+[node name="RightHandAttachment" type="BoneAttachment3D" parent="Pivot/X Bot/GeneralSkeleton" index="2" unique_id=887593506]
+transform = Transform3D(-0.2425111, -0.26970828, 0.9319043, 0.26740247, -0.9419525, -0.2030297, 0.93256867, 0.1999566, 0.30055457, -0.29028153, 0.8960793, -0.21643153)
+bone_name = "RightHand"
+bone_idx = 10
+
+[node name="Sword" type="Node3D" parent="Pivot/X Bot/GeneralSkeleton/RightHandAttachment" unique_id=529027748]
+transform = Transform3D(1.0098455, 0, 2.7939677e-09, -9.23872e-07, 0.07954549, 2.0954758e-09, 1.7881393e-07, 0, 0.04908213, 0.29997423, 0.0927124, 0.04639572)
+script = ExtResource("24_2idcw")
+_weaponData = ExtResource("25_gu4pp")
+
+[node name="HitBox" type="Area3D" parent="Pivot/X Bot/GeneralSkeleton/RightHandAttachment/Sword" unique_id=1339978167]
+transform = Transform3D(0.99999994, -1.8626451e-09, 0, 0, 0.99999994, 0, 0, -7.450581e-09, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/X Bot/GeneralSkeleton/RightHandAttachment/Sword/HitBox" unique_id=725780178]
+transform = Transform3D(1.0000002, 1.8626451e-09, 0, -4.7683716e-07, 1.0000004, -1.4901161e-08, 9.536743e-07, 3.7252903e-08, 1.0000001, 2.9802322e-08, -2.3841858e-07, 1.9073486e-06)
+shape = SubResource("BoxShape3D_3xskh")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pivot/X Bot/GeneralSkeleton/RightHandAttachment/Sword" unique_id=288821797]
+transform = Transform3D(1, 0, 9.313226e-10, -2.3841858e-07, 1.0000001, -1.1175871e-08, 9.536743e-07, 0, 1, 2.2351742e-08, -2.3841858e-07, 1.4305115e-06)
+mesh = SubResource("BoxMesh_0nivt")
+
+[node name="AnimationPlayer" parent="Pivot/X Bot" index="1" unique_id=1935228690]
+libraries/Attack = ExtResource("11_3xskh")
 libraries/Jumping = ExtResource("11_hvrmv")
 "libraries/Jumping Up_Run" = ExtResource("12_s6p02")
 libraries/Jumping_Up_Run = ExtResource("13_jwk1p")
@@ -238,8 +297,32 @@ libraries/Walking = ExtResource("11_kf54i")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1363306253]
 root_node = NodePath("../Pivot/X Bot")
-tree_root = SubResource("AnimationNodeStateMachine_qpnjb")
+tree_root = SubResource("AnimationNodeBlendTree_wkxyv")
 anim_player = NodePath("../Pivot/X Bot/AnimationPlayer")
-parameters/Locomotion/blend_position = 0.0
+parameters/AnimationNodeStateMachine/Locomotion/blend_position = 0.0
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+
+[node name="SkillTree" type="Node" parent="." unique_id=953600019]
+script = ExtResource("15_ygpx5")
+_category = "Combat"
+_skillData = Array[ExtResource("16_nb0oj")]([ExtResource("17_j23ly"), ExtResource("18_2idcw"), ExtResource("19_gu4pp"), ExtResource("20_3xskh"), ExtResource("21_13n8p")])
+metadata/_custom_type_script = "uid://bhgun5rqwvuir"
+
+[node name="StatController" type="Node" parent="." unique_id=1608552167]
+script = ExtResource("22_nb0oj")
+_stat_groth_rate = Dictionary[int, float]({
+0: 2.0,
+1: 0.8,
+2: 0.3,
+3: 1.6
+})
+metadata/_custom_type_script = "uid://b7it625dxnqy7"
+
+[node name="WeaponController" type="Node" parent="." unique_id=1797555259 node_paths=PackedStringArray("_weaponAttachment")]
+script = ExtResource("23_j23ly")
+_weaponAttachment = NodePath("../Pivot/X Bot/GeneralSkeleton/RightHandAttachment")
+metadata/_custom_type_script = "uid://by54wn2vys3mh"
 
 [editable path="Pivot/X Bot"]

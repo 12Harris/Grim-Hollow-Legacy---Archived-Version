@@ -11,6 +11,7 @@ size = Vector3(1.1568298, 1.2143555, 1.246933)
 
 [node name="Hammer" type="StaticBody3D" unique_id=1589835642]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+collision_layer = 17
 script = ExtResource("1_q7sa5")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1774876593]

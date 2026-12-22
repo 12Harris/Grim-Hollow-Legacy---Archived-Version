@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://mt6833apcqhl"]
+
+[node name="TitleMenuContainer" type="VBoxContainer" unique_id=551319286]
+custom_minimum_size = Vector2(300, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 20
+
+[node name="StartButton" type="Button" parent="." unique_id=44172653]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Start"
+
+[node name="LoadButton" type="Button" parent="." unique_id=1656213557]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Load Game"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=355659349]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Settings"
+
+[node name="CreditsButton" type="Button" parent="." unique_id=576392502]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Credits"
+
+[node name="ExitButton" type="Button" parent="." unique_id=1553413325]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Exit"

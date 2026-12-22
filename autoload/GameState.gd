@@ -11,11 +11,26 @@ var inventory: Inventory      # &"hammer": 1
 var removed_objects: Dictionary = {} # "forge/Label_Hint": true
 var playerData : Dictionary = {}
 var savedScene: String = ""
+var current_level:= Enums.Level.NONE
 
+const LEVEL_BY_PATH := {
+	"res://GameScenes/title_scene.tscn": Enums.Level.TITLE,
+	"res://GameScenes/test_scene.tscn": Enums.Level.TEST_SCENE,
+	"res://GameScenes/forge.tscn": Enums.Level.FORGE,
+}
+
+	
 func _ready() -> void:
 	G_Events.item_collected.connect(add_item)
 	inventory = Inventory.new()
-	G_Events.ui_toggle.emit(Enums.UIPanel.DEBUG_UI)
+
+func set_level_from_path(path: String) -> void:
+	print("level from ", path, " -> ", LEVEL_BY_PATH.get(path, Enums.Level.NONE), " (was ", current_level, ")")
+	var new_level: Enums.Level = LEVEL_BY_PATH.get(path, Enums.Level.NONE)
+	if new_level == current_level:
+		return
+	current_level = new_level
+	G_Events.level_changed.emit(current_level)
 	
 ## --- Flags ---
 func set_flag(id: StringName, value: Variant = true) -> void:

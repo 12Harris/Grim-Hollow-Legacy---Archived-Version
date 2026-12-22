@@ -4,10 +4,8 @@ extends Node
 ## Game Manager autoload managing global game related tasks
 
 const PLAYER_CAMERA_SCENE: PackedScene = preload("res://GameScenes/playerCamera/player_camera.tscn")
-
-const CAMERA_FOLLOW_SPEED: float = 6.0
-const CAMERA_ORBIT_DELAY: int = 3
-const CAMERA_ARRIVE_DISTANCE: float = 0.001
+const TITLE_SCENE_PATH:="res://GameScenes/title_scene.tscn"
+const START_SCENE: PackedScene = preload("res://GameScenes/test_scene.tscn")
 
 var _playerInstance: PlayerController
 var _playerCamera: PlayerCamera
@@ -22,6 +20,9 @@ var _pivot_initialized := false
 func spawnPlayer() -> void:
 	await get_tree().create_timer(0.1).timeout
 	_playerInstance = SpawnManager.spawn_player()
+	if _playerInstance == null:
+		push_error("spawn_player() lieferte null")
+		return
 	add_child(_playerInstance)
 	_playerInstance.player_started_moving.connect(on_player_started_moving)
 	_playerInstance.player_stopped_moving.connect(on_player_stopped_moving)
@@ -29,20 +30,33 @@ func spawnPlayer() -> void:
 	_playerInstance.player_stopped_rotating.connect(on_player_stopped_rotating)
 
 func register_playerCamera() -> void:
-	_playerCamera = PLAYER_CAMERA_SCENE.instantiate()
-	add_child(_playerCamera)
+	if _playerCamera == null:
+		_playerCamera = PLAYER_CAMERA_SCENE.instantiate()
+		add_child(_playerCamera)
+	_playerCamera.make_current()
+	
+func load_title_screen() -> void:
+	await G_SceneManager.load_scene(TITLE_SCENE_PATH, false)
 
-func initialize() -> void:
-	await spawnPlayer()         
-	register_playerCamera()
-	_playerCamera.set_camera_target(_playerInstance.camera_target)
-
-	var saved := G_GameState.savedScene
+func start_game() -> void:
+	
+	var saved = G_GameState.savedScene
 	if saved == "" or saved == get_tree().current_scene.scene_file_path:
-		G_SceneManager.set_current_scene(get_tree().current_scene)
+		await G_SceneManager.load_scene(START_SCENE.resource_path, true)
 	else:
-		await G_SceneManager.load_scene(saved, true)   
-	_playerInstance.from_dict(G_GameState.playerData)   
+		await G_SceneManager.load_scene(saved, true)
+
+	await spawnPlayer()
+	if _playerInstance == null:
+		push_error("Spawn fehlgeschlagen, kein Spawnpunkt in der Szene?")
+		return
+	register_playerCamera()
+	_playerInstance.from_dict(G_GameState.playerData)
+	
+	#G_Events.ui_toggle.emit(Enums.UIPanel.DEBUG_UI)
+	 
+func initialize() -> void:
+	load_title_screen()  
 
 func move_persistent_nodes_to_current_scene() -> void:
 	place_persistent_node_in(_playerCamera, G_SceneManager.current_scene, null)
@@ -55,17 +69,6 @@ func _process(delta: float) -> void:
 	if not _initialized:
 		initialize()
 		_initialized = true
-
-	if _playerCamera == null:
-		return
-		
-	var camera_target := _playerInstance.camera_target
-	var camera_offset := camera_target.global_position-_playerInstance.global_position
-	var cam_pos = _playerCamera.global_position.lerp(_playerInstance.global_position+camera_offset.rotated(Vector3.UP,camera_target.rotation.y) , delta * CAMERA_FOLLOW_SPEED)
-	_playerCamera.rotation_degrees.x = camera_target.rotation_degrees.x
-	_playerCamera.rotation_degrees.y = camera_target.rotation_degrees.y
-	_playerCamera.global_position = cam_pos
-
 
 func on_player_started_moving() -> void:
 	pass

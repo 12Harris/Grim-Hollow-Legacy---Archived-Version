@@ -22,13 +22,13 @@ var _objective_nodes_dirty := true
 
 
 func _process(_delta: float) -> void:
-	if not is_instance_valid(G_SceneManager.current_scene):
+	var player = G_GameManager._playerInstance
+	if not is_instance_valid(player):
 		return
-
-	if G_SceneManager.game_scenes.is_empty():
+	if pause_progression:
 		return
-
-	update_quests(G_GameManager._playerInstance)
+	if G_SceneManager.current_scene.scene_file_path != G_GameManager.TITLE_SCENE_PATH:
+		update_quests(player)
 
 
 func update_quests(playerController: PlayerController) -> void:

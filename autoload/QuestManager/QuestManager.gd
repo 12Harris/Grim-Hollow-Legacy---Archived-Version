@@ -189,7 +189,8 @@ func _calculate_progression_recursive(quest_id: String) -> Vector3:
 	## G_Events.quest_progress_changed.emit(quest_id, total)
 	G_Events.quest_progress_changed.emit(quest_id, progressions[0])
 	if G_DebugSystem.verbose_logging:
-		print("total = ", total)
+		pass
+		#print("total = ", total)
 	return Vector3(total, child_count, q.external_weight)
 
 

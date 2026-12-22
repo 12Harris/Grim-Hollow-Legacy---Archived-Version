@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://bt2adix0ic21p"]
+
+[ext_resource type="Script" uid="uid://dymhoqphxs4hx" path="res://data/skills/AbilityData.gd" id="1_od1ey"]
+
+[resource]
+script = ExtResource("1_od1ey")
+minLevel = 1
+maxLevel = 5
+id = "HammerStrike"
+metadata/_custom_type_script = "uid://dymhoqphxs4hx"

@@ -43,6 +43,8 @@ func completeObjective() -> void:
 
 
 func calculate_progress(_playerController: PlayerController) -> void:
+	if _playerController == null:
+		return
 	if obj.completed and obj.completable:
 		return
 

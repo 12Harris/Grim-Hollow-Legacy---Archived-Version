@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://bbf302d4mhwjr"]
+
+[ext_resource type="Script" uid="uid://dymhoqphxs4hx" path="res://data/skills/AbilityData.gd" id="1_jdogl"]
+
+[resource]
+script = ExtResource("1_jdogl")
+minLevel = 12
+maxLevel = 16
+id = "Shockwave"
+requires_id = "HeavyBlow"
+base_multiplier = 1.2
+multiplier_per_rank = 0.12
+cooldown = 10.0
+scaling = Dictionary[int, float]({
+2: 0.4
+})
+metadata/_custom_type_script = "uid://dymhoqphxs4hx"
