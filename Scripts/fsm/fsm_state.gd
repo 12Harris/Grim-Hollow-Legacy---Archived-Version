@@ -22,5 +22,5 @@ func exit() -> void:
 
 ## Called every tick while this state is active.
 ## [param delta] is the elapsed time since the last tick.
-func update(delta: float) -> void:
+func update(_delta: float) -> void:
 	pass
